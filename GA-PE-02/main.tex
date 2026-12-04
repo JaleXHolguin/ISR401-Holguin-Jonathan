@@ -1,1 +1,732 @@
+% PE-U2/main.tex
+% GA-PE-02 (PE-U2): Elicitación y análisis de requisitos
+% Compilacion: pdflatex main -> bibtex main -> pdflatex main -> pdflatex main
 
+\documentclass[11pt,a4paper]{article}
+
+% Paquetes
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{float}
+\usepackage{url}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{amssymb}
+\usepackage{makecell}
+\usepackage{seqsplit}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xltabular}
+
+% Permite cortar rutas y URLs largas en cualquier punto razonable
+\Urlmuskip=0mu plus 2mu
+\def\UrlBreaks{\do\/\do\-\do\_\do\.\do\:}
+\setlength{\emergencystretch}{3em}
+
+\setstretch{1.05}
+\setlength{\parskip}{4pt}
+
+% Colores institucionales
+\definecolor{uteqverde}{HTML}{2C5F2D}
+\definecolor{uteqazul}{HTML}{1E4D8B}
+\definecolor{uteqoro}{HTML}{D4A017}
+\definecolor{rowgray}{HTML}{F2F4F2}
+
+\newcommand{\pendiente}[1]{\textcolor{red}{[#1]}}
+
+\newcommand{\figuraopcional}[3]{%
+	\IfFileExists{figuras/#1}
+	{\includegraphics[width=#2,height=0.4\textheight,keepaspectratio]{figuras/#1}}
+	{\fbox{\parbox{#2}{\centering\vspace{2cm}
+				\pendiente{#3}\vspace{2cm}}}}%
+}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% Encabezado y pie de página
+\pagestyle{fancy}
+\setlength{\headheight}{15pt}
+\fancyhf{}
+\lhead{UTEQ \textperiodcentered{} Ingeniería de Requerimientos (ISR-401)}
+\rhead{GA-PE-02 (PE-U2)}
+\cfoot{\thepage}
+
+\begin{document}
+	
+	% Portada
+	\begin{titlepage}
+		\centering
+		
+		{\large \textbf{UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}}\\[0.3cm]
+		{\large Facultad de Ciencias de la Computación}\\
+		{\large Carrera de Software}\\[1.5cm]
+		
+		{\Large \textbf{INGENIERÍA DE REQUERIMIENTOS}}\\[0.5cm]
+		{\large ISR-401}\\[1.5cm]
+		
+		{\LARGE \textbf{GA-PE-02 (PE-U2)}}\\[0.9cm]
+		
+		\rule{0.85\textwidth}{0.5pt}\\[0.5cm]
+		
+		{\large \textbf{Práctica Experimental Unidad 2: Elicitación y análisis de requisitos (Proyecto: Pauly Creative's Craft)}}\\[0.3cm]
+		
+		{\normalsize Caso de estudio PFC: \textbf{Pauly Creative's Craft}}\\
+		
+		\rule{0.85\textwidth}{0.5pt}\\[1.5cm]
+		
+		\begin{flushleft}
+			\textbf{Integrantes:}
+			\begin{itemize}[noitemsep,topsep=2pt]
+				\item Moran Pilaguano Frixon Fernando
+				\item Saltos Tello Joseph Orlando
+			\end{itemize}
+			
+			\vspace{0.2cm}
+			
+			\textbf{Nivel:} Cuarto\\[0.4cm]
+			\textbf{Paralelo:} A\\[0.4cm]
+			\textbf{Docente:} Gleiston Cicerón Guerrero Ulloa, PhD\\[0.4cm]
+			\textbf{Modalidad:} Grupal\\[0.4cm]
+			\textbf{Fecha límite de entrega:} viernes 4 de diciembre de 2026, 23:59
+		\end{flushleft}
+		
+		\vfill
+		
+		{\large Quevedo -- Ecuador}\\
+		{\large 2026}
+		
+	\end{titlepage}
+	
+	% Índices
+	\tableofcontents
+	\listoffigures
+	\listoftables
+	\newpage
+	
+	% 1. Introducción
+	\section{Introducción}
+	
+	El presente documento corresponde a la práctica experimental \textbf{GA-PE-02 (PE-U2)} de la asignatura Ingeniería de Requerimientos (ISR-401), desarrollada sobre el caso de estudio del Proyecto Fin de Curso (PFC) \textit{Pauly Creative's Craft}. Su propósito es consolidar la visión, el alcance, el contexto, el plan de elicitación, los hallazgos de la entrevista realizada, el estado de las evidencias, el análisis actualizado de partes interesadas, un catálogo de 20 requisitos candidatos, su priorización preliminar MoSCoW y la identificación de conflictos con sus estrategias de resolución.
+	
+	La propuesta consiste en desarrollar una aplicación web que permita organizar información relacionada con clientes, productos terminados, pedidos personalizados, ventas, pagos, abonos y entregas. La iniciativa parte de la necesidad de analizar los procesos de gestión del establecimiento y determinar de qué manera un sistema informático podría contribuir a su organización y seguimiento, considerando estudios sobre la adopción de tecnologías de información y transformación digital en las pequeñas y medianas empresas~\cite{yuwono2024ict,diazarancibia2024digital}.
+	
+	La documentación se estructura considerando los procesos de ingeniería de requisitos, la elicitación, el análisis y la priorización establecidos en la norma ISO/IEC/IEEE 29148:2018~\cite{iso29148}, el sílabo de nivel fundamental del IREB~\cite{ireb2026} y los fundamentos planteados por Pohl~\cite{pohl2025}.
+	
+	% 2. Organización real
+	\section{Organización real}
+	
+	\subsection{Descripción de la organización}
+	
+	Pauly Creative's Craft es un emprendimiento dedicado a la elaboración y comercialización de productos de manualidades, ubicado en la ciudad de Quevedo, provincia de Los Ríos, Ecuador. Su actividad comercial se relaciona con el ámbito creativo y artesanal, ofreciendo productos asociados a las manualidades.
+	
+	La organización constituye el caso de estudio seleccionado para el desarrollo del Proyecto Fin de Curso, cuyo propósito es analizar las necesidades relacionadas con la gestión comercial y administrativa del emprendimiento, a fin de establecer los requisitos de una propuesta de software.
+	
+	La información presentada en este apartado se limita a datos generales de identificación y descripción de la organización. Los detalles relacionados con su funcionamiento interno, información comercial específica, datos personales y demás información confidencial no se exponen públicamente y serán tratados únicamente en el contexto académico autorizado.
+	
+	\textbf{Datos de identificación de la organización:}
+	
+	\begin{itemize}
+		\item \textbf{Nombre comercial:} Pauly Creative's Craft.
+		\item \textbf{Actividad económica:} Elaboración y comercialización de productos de manualidades.
+		\item \textbf{Ubicación:} Quevedo, provincia de Los Ríos, Ecuador.
+		\item \textbf{Responsable:} Propietaria del emprendimiento (PI-01).
+		\item \textbf{Tipo de organización:} Emprendimiento comercial dedicado al ámbito de las manualidades.
+	\end{itemize}
+	
+	Para el desarrollo del proyecto se utiliza información obtenida mediante las actividades de elicitación autorizadas por la organización. Los datos que puedan identificar a clientes u otras personas, así como información interna sensible, se excluyen de los documentos y repositorios públicos.
+	
+	\subsection{Problema identificado}
+	
+	El proyecto contempla el análisis de las necesidades relacionadas con la gestión comercial y administrativa de un emprendimiento dedicado a la elaboración y comercialización de productos de manualidades.
+	
+	Como problema identificado, en la sesión realizada el 20/11/2026 la propietaria manifestó dificultades para dar seguimiento a los pedidos personalizados, a los abonos recibidos y a las entregas pendientes, debido a que esta información se encuentra distribuida entre WhatsApp y un cuaderno (Tabla~\ref{tab:perspectivas}; registro de primer contacto/entrevista, secciones 3 y 4; Anexo~\ref{anx:manifiesto}). Consultar cuánto saldo mantiene pendiente un cliente le toma entre 10 y 15 minutos en el mejor de los casos, y en 2 o 3 ocasiones al año ha pasado por alto fechas de entrega o registros~\cite{jimenez2024orders}.
+	
+	Por tanto, cualquier necesidad, dificultad o deficiencia identificada se documenta a partir de información verificable obtenida durante el levantamiento de requisitos, evitando divulgar datos internos o confidenciales del emprendimiento.
+	
+	\subsection{Acuerdo con la organización}
+	
+	La organización seleccionada como caso de estudio es Pauly Creative's Craft. La participación se coordina con su propietaria, a quien se comunicó el propósito académico del proyecto, las actividades previstas y el tratamiento que se dará a la información obtenida.
+	
+	La aceptación de la organización se respalda mediante la carta de aceptación correspondiente. Este documento es resguardado de forma privada y su publicación está sujeta a las condiciones de autorización establecidas por la organización.
+	
+	El registro de las evidencias se mantiene en el manifiesto del repositorio del proyecto (\url{<URL-DEL-REPOSITORIO-GA-PE-02>}). La documentación pública del proyecto contiene únicamente información autorizada y no incluye datos personales ni detalles confidenciales del establecimiento.
+	
+	\textbf{Estado del acuerdo:} Consentimiento informado suscrito el 17/11/2026 y sesión de contacto/entrevista junto con carta de aceptación obtenidas el 20/11/2026 (Anexo~\ref{anx:manifiesto}).
+	
+	% 3. Visión y alcance
+	\section{Visión y alcance}
+	
+	\subsection{Declaración de visión}
+	
+	Desarrollar una aplicación web que facilite la gestión de un local de manualidades, reuniendo la información de clientes, productos terminados, pedidos, ventas, pagos, abonos y entregas. Se dará mayor importancia al registro y seguimiento de los pedidos personalizados, desde que el cliente los solicita hasta que se entregan.
+	
+	La aplicación busca facilitar el registro, la consulta y el seguimiento de las actividades del establecimiento. De esta manera, se contará con información organizada que ayude a tomar decisiones y a llevar un mejor control de las actividades comerciales.
+	
+	El sistema estará dirigido a la propietaria del establecimiento como única usuaria. Los clientes no tendrán acceso al sistema, pero participan proporcionando información durante el levantamiento de requisitos.
+	
+	\subsection{Objetivos de negocio}
+	
+	Los objetivos de negocio se presentan en la Tabla~\ref{tab:objetivos}. Las metas propuestas fueron revisadas con la responsable del establecimiento durante la entrevista del 20/11/2026, confirmando la viabilidad de alcanzar al menos un 90\% de registro operativo en el sistema.
+	
+	{\small
+		\begin{xltabular}{\textwidth}{@{}lYYYY@{}}
+			\caption{Objetivos de negocio medibles.}\label{tab:objetivos}\\
+			\toprule
+			ID & Objetivo & Indicador & Meta propuesta & Fuente de verificación \\
+			\midrule
+			\endfirsthead
+			\toprule
+			ID & Objetivo & Indicador & Meta propuesta & Fuente de verificación \\
+			\midrule
+			\endhead
+			\bottomrule
+			\endfoot
+			
+			OBJ-01 &
+			Reunir en el sistema la información de clientes y productos terminados. &
+			Porcentaje de registros gestionados mediante el sistema. &
+			Al menos 90\% de los registros considerados dentro del alcance. &
+			Pruebas funcionales y revisión de registros. \\
+			
+			OBJ-02 &
+			Facilitar el registro y seguimiento de los pedidos personalizados desde que se reciben hasta que se entregan. &
+			Porcentaje de pedidos personalizados con estado actualizado y consultable. &
+			Al menos 90\% de los pedidos registrados con seguimiento. &
+			Pruebas de gestión de pedidos. \\
+			
+			OBJ-03 &
+			Organizar la información de ventas, pagos, abonos y entregas para facilitar su consulta. &
+			Porcentaje de operaciones registradas y consultables. &
+			Al menos 90\% de las operaciones incluidas en el sistema. &
+			Pruebas funcionales y reportes generados. \\
+		\end{xltabular}
+	}
+	
+	\subsection{Alcance}
+	
+	\subsubsection{Incluido en el sistema}
+	
+	El sistema será una aplicación web que ayudará a gestionar las actividades del establecimiento. En su primera versión contará con los siguientes módulos:
+	
+	\begin{itemize}
+		\item \textbf{Gestión de clientes:} permitirá registrar, consultar y actualizar la información necesaria para atender a los clientes.
+		\item \textbf{Gestión de usuarios:} permitirá el ingreso de la propietaria al sistema como única usuaria administradora.
+		\item \textbf{Gestión de productos:} permitirá registrar y actualizar los productos terminados, así como consultar su disponibilidad~\cite{saltosbaren2025inventory}.
+		\item \textbf{Gestión de pedidos personalizados:} permitirá registrar las características solicitadas por el cliente, el estado del pedido, los valores pagados y pendientes, los recargos por cambios y la fecha prevista de entrega con avisos cercanos.
+		\item \textbf{Gestión de ventas:} permitirá registrar y consultar las ventas de productos terminados y de pedidos personalizados que ya hayan sido entregados.
+		\item \textbf{Gestión de pagos y abonos:} permitirá registrar los pagos realizados (incluyendo transferencias) y los valores que aún estén pendientes.
+		\item \textbf{Gestión de entregas:} permitirá registrar y llevar un seguimiento de las entregas de los pedidos y sus constancias.
+		\item \textbf{Reportes:} permitirá generar resúmenes de información sobre ventas mensuales y saldos pendientes por cliente.
+	\end{itemize}
+	
+	\subsubsection{Excluido del sistema}
+	
+	Para esta primera etapa, no se incluirán las siguientes funcionalidades:
+	
+	\begin{itemize}
+		\item Control de inventario de materiales e insumos; únicamente se manejará el inventario de productos terminados (postergado a fase futura).
+		\item Acceso de los clientes al sistema para realizar o consultar pedidos.
+		\item Integración con entidades bancarias y plataformas de pago externas.
+		\item Procesamiento automático de transacciones bancarias.
+		\item Gestión contable y tributaria completa del establecimiento.
+		\item Administración de nómina y cálculo de remuneraciones.
+		\item Comercio electrónico público con carrito de compras y pasarela de pago.
+		\item Aplicación móvil nativa independiente.
+		\item Control automatizado de maquinaria o procesos físicos de fabricación.
+		\item Integración con servicios externos de transporte o mensajería.
+	\end{itemize}
+	
+	Estas exclusiones fueron confirmadas con la propietaria en la sesión del 20/11/2026 y podrán revisarse en fases posteriores.
+	
+	\subsection{Restricciones conocidas}
+	
+	Para el desarrollo del proyecto se han considerado las siguientes restricciones:
+	
+	\begin{itemize}
+		\item \textbf{Tiempo:} el desarrollo se realizará dentro del período académico establecido para la asignatura.
+		\item \textbf{Disponibilidad:} las actividades de levantamiento y validación dependerán de los horarios de la propietaria, cuya disponibilidad es reducida en temporadas altas (semanas previas a Navidad y Día de la Madre).
+		\item \textbf{Recursos:} la propuesta deberá adaptarse a los recursos técnicos y humanos disponibles para el desarrollo del proyecto académico.
+		\item \textbf{Acceso a información:} no se solicitarán contraseñas, datos bancarios ni listados completos de clientes.
+		\item \textbf{Privacidad:} la información personal y confidencial se manejará respetando los principios de protección de datos aplicables~\cite{lopdp2021,reglamentolopdp2023}.
+		\item \textbf{Conectividad:} al ser una aplicación web, será necesario contar con conexión a internet para utilizarla.
+		\item \textbf{Validación:} las funcionalidades y pantallas deberán revisarse con la propietaria antes de consolidar el diseño final.
+	\end{itemize}
+	
+	% 4. Partes interesadas (planificación inicial)
+	\section{Partes interesadas (identificación inicial)}
+	
+	\subsection{Identificación}
+	
+	Se identifican cinco partes interesadas principales, expresadas como roles y no como nombres (Tabla~\ref{tab:interesados}). De acuerdo con la norma ISO/IEC/IEEE 29148:2018~\cite{iso29148}, es necesario identificar a las partes interesadas y establecer los límites del sistema antes de definir sus requisitos.
+	
+	{\small
+		\begin{xltabular}{\textwidth}{@{}lYYYY@{}}
+			\caption{Partes interesadas, interés, influencia y disponibilidad.}\label{tab:interesados}\\
+			\toprule
+			ID & Rol & Interés & Poder o influencia & Disponibilidad \\
+			\midrule
+			\endfirsthead
+			\toprule
+			ID & Rol & Interés & Poder o influencia & Disponibilidad \\
+			\midrule
+			\endhead
+			\bottomrule
+			\endfoot
+			
+			PI-01 & Propietaria y única usuaria & Gestionar los pedidos personalizados, controlar los abonos y las entregas, y consultar la información comercial del establecimiento. & Alto (toma las decisiones operativas y valida los requisitos del sistema). & Alta (reuniones semanales por WhatsApp y sesiones pactadas; limitada en temporada alta). \\
+			
+			PI-02 & Clientes frecuentes & Recibir sus pedidos personalizados conforme a lo solicitado, conocer las condiciones de compra y mantener claridad sobre los abonos realizados. & Bajo-Medio (no operan el sistema, pero influyen mediante recomendaciones y recurrencia). & Media (participación indirecta mediante cuestionario enviado por WhatsApp o al retirar pedidos). \\
+			
+			PI-03 & Clientes de una sola vez & Obtener atención adecuada, información clara sobre sus compras y entrega puntual de los productos o encargos. & Bajo (su impacto sobre las decisiones administrativas es puntual, aunque aportan referencias). & Baja (participación indirecta mediante cuestionario digital). \\
+			
+			PI-04 & Personal de entrega / Cooperativa de encomiendas & Recibir información correcta sobre el destino de los pedidos y facilitar su entrega al destinatario correspondiente. & Bajo (participa en la distribución física sin intervenir en la gestión interna ni en el sistema). & Baja (información obtenida mediante consulta con la propietaria). \\
+			
+			PI-05 & Familiar colaborador & Apoyar puntualmente en la elaboración artesanal cuando aumenta la carga de trabajo, sin asumir tareas administrativas. & Bajo (no utiliza el sistema ni define reglas comerciales). & Media (rol documentado mediante entrevista a la propietaria). \\
+			
+		\end{xltabular}
+	}
+	
+	\subsection{Matriz poder--interés}
+	
+	\begin{figure}[!htbp]
+		\centering
+		\figuraopcional{matriz_poder_interes.png}{0.85\textwidth}{Exportar la matriz poder--interés desde modelos/}
+		\caption{Matriz poder--interés de las partes interesadas.}
+		\label{fig:poder-interes}
+	\end{figure}
+	
+	La Figura~\ref{fig:poder-interes} ubica a las cinco partes interesadas según su nivel de poder o influencia sobre el proyecto y su grado de interés en los resultados del sistema:
+	
+	\begin{itemize}
+		\item \textbf{Gestionar de cerca (Alto poder / Alto interés):} Se ubica la \textbf{Propietaria (PI-01)}, porque será la única usuaria operativa de la aplicación web, conoce los procesos del establecimiento y tiene la autoridad para aprobar o ajustar los requisitos funcionales.
+		\item \textbf{Mantener satisfechos (Alto poder / Bajo interés):} No se identifican partes interesadas en este cuadrante, ya que las decisiones relacionadas con el sistema se encuentran centralizadas en la propietaria.
+		\item \textbf{Mantener informados (Bajo poder / Alto interés):} Se ubican los \textbf{Clientes frecuentes (PI-02)}, debido a que tienen interés en recibir sus pedidos conforme a lo solicitado y dentro de los tiempos acordados.
+		\item \textbf{Monitorear (Bajo poder / Bajo interés):} Se ubican los \textbf{Clientes de una sola vez (PI-03)}, el \textbf{Personal de entrega / Cooperativa de encomiendas (PI-04)} y el \textbf{Familiar colaborador (PI-05)}.
+	\end{itemize}
+	
+	\subsection{Estrategia de participación}
+	
+	La Tabla~\ref{tab:estrategia} define la estrategia de participación de cada parte interesada según su cuadrante en la matriz.
+	
+	{\small
+		\begin{xltabular}{\textwidth}{@{}lYYY@{}}
+			\caption{Estrategia de participación por parte interesada.}\label{tab:estrategia}\\
+			\toprule
+			ID & Cuadrante & Estrategia de participación & Frecuencia y canal \\
+			\midrule
+			\endfirsthead
+			\toprule
+			ID & Cuadrante & Estrategia de participación & Frecuencia y canal \\
+			\midrule
+			\endhead
+			\bottomrule
+			\endfoot
+			
+			PI-01 & Gestionar de cerca (Alto poder / Alto interés) & Colaboración activa mediante contacto inicial, entrevista, observación no participante y validación temprana de prototipos de pantalla. & 1 a 2 veces por semana por WhatsApp; sesiones presenciales pactadas. \\
+			
+			PI-02 & Mantener informados (Bajo poder / Alto interés) & Consulta estructurada sobre hábitos de compra, claridad en el seguimiento de pedidos y expectativas de servicio. & Ventana de 5 días mediante cuestionario enviado por WhatsApp o al retirar pedidos. \\
+			
+			PI-03 & Monitorear (Bajo poder / Bajo interés) & Recopilación estandarizada de percepción de atención y tiempos de respuesta para contrastar con clientes frecuentes. & Única aplicación mediante cuestionario digital distribuido por WhatsApp. \\
+			
+			PI-04 & Monitorear (Bajo poder / Bajo interés) & Identificación de los datos requeridos para el despacho y del mecanismo de confirmación fotográfica de entrega, mediante consulta a la propietaria. & Durante la entrevista y sesión de observación. \\
+			
+			PI-05 & Monitorear (Bajo poder / Bajo interés) & Delimitación de responsabilidades en la elaboración artesanal para confirmar su exclusión como usuario del sistema. & Integrado en la entrevista con la propietaria. \\
+		\end{xltabular}
+	}
+	
+	% 5. Contexto del sistema
+	\section{Contexto del sistema}
+	
+	\subsection{Límite del sistema y diagrama de contexto}
+	
+	\begin{figure}[!htbp]
+		\centering
+		\figuraopcional{diagrama_contexto.png}{0.9\textwidth}{Exportar el diagrama de contexto desde modelos/}
+		\caption{Diagrama de contexto del sistema.}
+		\label{fig:contexto}
+	\end{figure}
+	
+	La Figura~\ref{fig:contexto} muestra el sistema, sus actores externos y los flujos de información.
+	
+	El límite del sistema web delimitado para Pauly Creative's Craft abarca la automatización y el control centralizado de la gestión de pedidos personalizados, ventas, pagos, abonos y entregas a cargo de la propietaria. 
+	
+	Los actores y participantes del entorno operacional considerados para delimitar el contexto son:
+	\begin{itemize}
+		\item \textbf{Propietaria (única usuaria):} ingresa al sistema para administrar clientes, registrar productos terminados, dar seguimiento a los pedidos personalizados, registrar abonos y pagos, y coordinar las entregas.
+		\item \textbf{Clientes (frecuentes y de una sola vez):} proporcionan externamente sus requerimientos, medidas y colores, y reciben los productos elaborados. No acceden directamente a la aplicación.
+		\item \textbf{Personal de entrega / Cooperativa de encomiendas:} participa en la distribución física de los pedidos (couriers como Servientrega o Larcourier, o motorizados internos). La coordinación y el registro de las entregas son responsabilidad de la propietaria.
+	\end{itemize}
+	
+	El familiar colaborador forma parte del entorno operativo del establecimiento, pero no interactúa directamente con la aplicación web. WhatsApp y las redes sociales se consideran canales externos de comunicación y recepción de información, no partes interesadas ni integraciones del sistema.
+	
+	\subsection{Perspectivas del sílabo}
+	
+	La Tabla~\ref{tab:perspectivas} presenta los hallazgos de la organización considerando las ocho perspectivas establecidas en el sílabo de Ingeniería de Requerimientos.
+	
+	{\footnotesize
+		\renewcommand{\arraystretch}{1.2}
+		\begin{xltabular}{\textwidth}{@{}c Y Y Y@{}}
+			\caption{Perspectivas del sílabo y hallazgos de la organización.}\label{tab:perspectivas}\\
+			\toprule
+			\textbf{N.º} &
+			\textbf{Perspectiva} &
+			\textbf{Hallazgo} &
+			\textbf{Evidencia} \\
+			\midrule
+			\endfirsthead
+			\toprule
+			\textbf{N.º} &
+			\textbf{Perspectiva} &
+			\textbf{Hallazgo} &
+			\textbf{Evidencia} \\
+			\midrule
+			\endhead
+			\bottomrule
+			\endfoot
+			
+			1 &
+			Uso &
+			La propietaria utiliza un cuaderno y WhatsApp para realizar anotaciones administrativas y dar seguimiento a los pedidos personalizados, abonos y fechas de entrega. &
+			Sesión del 20/11/2026 (12 min). \\
+			
+			2 &
+			Sujeto &
+			La propietaria es la única usuaria operativa del establecimiento; cuenta con apoyo puntual de un familiar únicamente en elaboración artesanal. &
+			Sesión del 20/11/2026 (12 min). \\
+			
+			3 &
+			TI &
+			Emplea WhatsApp y redes sociales como canales digitales y un cuaderno como respaldo físico, sin sistema centralizado. &
+			Sesión del 20/11/2026 (12 min). \\
+			
+			4 &
+			Desarrollo &
+			El ciclo de pedido inicia con cotización y exigencia de abono (referencia del 50\%) antes de iniciar la elaboración; los cambios implican recargo en precio. &
+			Sesión del 20/11/2026 (12 min). \\
+			
+			5 &
+			Negocio &
+			Maneja entre 8 y 12 pedidos mensuales en temporada normal y entre 20 y 30 en temporada alta (Navidad, Día de la Madre). &
+			Sesión del 20/11/2026 (12 min). \\
+			
+			6 &
+			Innovación &
+			Consultar saldos pendientes toma entre 10 y 15 minutos y ocurren 2 a 3 olvidos al año, por lo que solicita alertas de fechas de entrega y reportes automáticos. &
+			Sesión del 20/11/2026 (12 min). \\
+			
+			7 &
+			Sociedad &
+			La relación con clientes frecuentes genera recomendaciones clave; se acordó aplicar encuestas a 15--20 clientes vía WhatsApp o al retirar pedidos. &
+			Sesión del 20/11/2026 (12 min). \\
+			
+			8 &
+			Técnica &
+			La dispersión entre WhatsApp y cuaderno dificulta el control de abonos, transferencias y constancias fotográficas de entrega. &
+			Sesión del 20/11/2026 (12 min). \\
+			
+		\end{xltabular}
+	}
+	
+	% 6. Plan de elicitación
+	\section{Plan de elicitación}
+	
+	\subsection{Selección de técnicas}
+	
+	La selección de técnicas se fundamenta en la fuente y en el tipo de conocimiento que se busca obtener, según lo planteado por Pohl~\cite{pohl2025}, por el sílabo de nivel fundamental del IREB~\cite{ireb2026} y por la revisión sistemática de técnicas de elicitación de requisitos de Pacheco, García y Reyes~\cite{pacheco2018elicitation}. La Tabla~\ref{tab:tecnicas} presenta las técnicas por parte interesada.
+	
+	{\small
+		\begin{xltabular}{\textwidth}{@{}lYYY@{}}
+			\caption{Técnica de elicitación por parte interesada y justificación.}\label{tab:tecnicas}\\
+			\toprule
+			ID & Técnica & Tipo de conocimiento / fuente & Justificación \\
+			\midrule
+			\endfirsthead
+			\toprule
+			ID & Técnica & Tipo de conocimiento / fuente & Justificación \\
+			\midrule
+			\endhead
+			\bottomrule
+			\endfoot
+			
+			PI-01 & Entrevista y observación no participante & \textbf{Tipo:} consciente y tácito. \textbf{Fuente:} propietaria. & Es la única usuaria y conoce el ciclo completo del pedido. La observación permite contrastar lo que dice con lo que hace~\cite{pohl2025,ireb2026}. \\
+			PI-02 & Cuestionario & \textbf{Tipo:} consciente (hábitos de compra y expectativas). \textbf{Fuente:} clientes frecuentes. & Recomiendan el negocio y son varios con poco tiempo. La propietaria les envía el cuestionario por WhatsApp o al retirar trabajos. \\
+			PI-03 & Cuestionario & \textbf{Tipo:} consciente (dificultades y expectativas). \textbf{Fuente:} clientes de una sola vez. & Permite comparar su experiencia con la de los clientes frecuentes sin sesiones individuales. \\
+			PI-04 & Entrevista y observación no participante & \textbf{Tipo:} consciente y tácito (datos de entrega y su confirmación). \textbf{Fuente:} propietaria. & La propietaria coordina las entregas propias, por motorizados o por courier, solicitando foto de constancia. \\
+			PI-05 & Entrevista a la propietaria & \textbf{Tipo:} consciente (reparto de la elaboración). \textbf{Fuente:} propietaria. & Es un familiar que ayuda a veces y no utilizará el sistema. Su rol se aclara con la propietaria. \\
+		\end{xltabular}
+	}
+	
+	\subsection{Cronograma de sesiones}
+	
+	Las sesiones se programaron según la Tabla~\ref{tab:sesiones}. Las fechas y horarios se acordaron con la propietaria el 20/11/2026 y se rigen por la LOPDP~\cite{lopdp2021} y su Reglamento~\cite{reglamentolopdp2023}.
+	
+	{\small
+		\begin{xltabular}{\textwidth}{@{}lllYY@{}}
+			\caption{Cronograma de sesiones de elicitación.}\label{tab:sesiones}\\
+			\toprule
+			Sesión & Fecha & Duración & Participantes (roles) & Técnica e instrumento \\
+			\midrule
+			\endfirsthead
+			\toprule
+			Sesión & Fecha & Duración & Participantes (roles) & Técnica e instrumento \\
+			\midrule
+			\endhead
+			\bottomrule
+			\endfoot
+			
+			S1 & 20/11/2026 & 12 min & Propietaria; integrante del equipo & Primer contacto y entrevista estructurada inicial (ejecutada) \\
+			S2 & 23/11/2026 al 27/11/2026 & 5 días & 15 a 20 clientes (envío por WhatsApp de la propietaria) & Cuestionario a clientes (planificada) \\
+			S3 & Miércoles tarde (según disponibilidad) & 1--2 h & Propietaria; integrante del equipo & Observación no participante; guía de observación (planificada) \\
+			S4 & Sábado mañana (según disponibilidad) & 60--90 min & Propietaria; equipo & Entrevista a profundidad; guion de entrevista (planificada) \\
+		\end{xltabular}
+	}
+	
+	\subsection{Instrumentos y trazabilidad}
+	
+	Los instrumentos preparados comprenden el guion de entrevista, el cuestionario a clientes y la guía de observación. La Tabla~\ref{tab:trazabilidad} relaciona cada objetivo de negocio con las partes interesadas, las técnicas y los instrumentos correspondientes.
+	
+	{\small
+		\begin{xltabular}{\textwidth}{@{}lYYY@{}}
+			\caption{Trazabilidad entre objetivos, partes interesadas, técnicas e instrumentos.}\label{tab:trazabilidad}\\
+			\toprule
+			Objetivo & Partes interesadas & Técnica & Instrumento \\
+			\midrule
+			\endfirsthead
+			\toprule
+			Objetivo & Partes interesadas & Técnica & Instrumento \\
+			\midrule
+			\endhead
+			\bottomrule
+			\endfoot
+			
+			OBJ-01 & PI-01 (propietaria), PI-02 y PI-03 (clientes) & Entrevista (PI-01) y cuestionario (PI-02, PI-03) & Guion de entrevista y cuestionario \\
+			OBJ-02 & PI-01 (propietaria), PI-02 y PI-03 (clientes), PI-04 (personal de entrega) & Entrevista y observación no participante (PI-01, PI-04), cuestionario (PI-02, PI-03) & Guion de entrevista, cuestionario y guía de observación \\
+			OBJ-03 & PI-01 (propietaria) y PI-04 (personal de entrega) & Entrevista y observación no participante (PI-01, PI-04) & Guion de entrevista y guía de observación \\
+		\end{xltabular}
+	}
+	
+	% 7. Evidencia de entrevista (GA-PE-02)
+    
+	
+	
+	% 8. Técnica complementaria y estado de evidencias
+
+
+  
+	
+	% 9. Análisis actualizado de partes interesadas
+	
+
+
+  
+	% 10. Catálogo de requisitos candidatos
+	
+
+
+  
+	% 11. Priorización preliminar MoSCoW
+	
+
+
+  
+	% 12. Conflictos entre requisitos y estrategias de resolución
+
+
+  
+	
+	% 13. Ética y protección de datos
+	\section{Ética y protección de datos}
+	\label{sec:etica}
+	
+	\subsection{Consentimiento informado}
+	
+	Para las actividades de elicitación se utiliza un consentimiento informado dirigido a mayores de 18 años, que explica el propósito del estudio, las actividades, los riesgos, beneficios, tratamiento de datos y derecho a retirarse. El tratamiento de datos considera la Ley Orgánica de Protección de Datos Personales del Ecuador~\cite{lopdp2021} y su Reglamento General~\cite{reglamentolopdp2023}.
+	
+	\subsection{Anonimización y custodia de evidencias}
+	
+	La información recopilada durante las actividades de elicitación se trata de manera confidencial:
+	
+	\begin{itemize}
+		\item Se asignan códigos de rol (como \texttt{PI-01}) en lugar de nombres propios en la documentación pública.
+		\item Se excluyen números de cédula, teléfonos, direcciones particulares, contraseñas, datos bancarios, listados completos de clientes y firmas visibles.
+		\item El formulario firmado y las grabaciones originales se conservan en un espacio privado con acceso restringido al equipo y al docente, sin publicarse en el repositorio público.
+		\item En el repositorio público únicamente se incorporan documentos anonimizados y el manifiesto de evidencias (Anexo~\ref{anx:manifiesto}) con huella digital SHA-256.
+	\end{itemize}
+	
+	\subsection{Principios éticos}
+	
+	El equipo aplica los principios establecidos en el Código de Ética y Conducta Profesional de ACM~\cite{acm2018}: evitar daños, honestidad (sin presentar información ficticia como evidencia real), privacidad, confidencialidad y respeto a la participación voluntaria.
+	
+	% 14. Gestión del proyecto y riesgos
+	\section{Gestión del proyecto y riesgos}
+	
+	\subsection{Roles del equipo en GA-PE-02}
+	
+	Los roles y responsabilidades de los integrantes participantes en esta entrega se detallan en la Tabla~\ref{tab:roles}.
+	
+	{\small
+		\begin{xltabular}{\textwidth}{@{}lYY@{}}
+			\caption{Roles y responsabilidades del equipo en GA-PE-02.}\label{tab:roles}\\
+			\toprule
+			Integrante & Rol & Responsabilidades \\
+			\midrule
+			\endfirsthead
+			\toprule
+			Integrante & Rol & Responsabilidades \\
+			\midrule
+			\endhead
+			\bottomrule
+			\endfoot
+			
+			Moran Pilaguano Frixon Fernando & Elicitación, infraestructura y requisitos (REQ-01 a REQ-10) & Organización del repositorio, compilación reproducible en LaTeX, evidencia de entrevista, análisis de interesados, redacción de requisitos REQ-01 a REQ-10 y verificación documental. \\
+			Saltos Tello Joseph Orlando & Gestión documental, requisitos (REQ-11 a REQ-20) y análisis & Manifiesto de evidencias con huellas SHA-256, perspectivas del sílabo, redacción de requisitos REQ-11 a REQ-20, priorización MoSCoW, análisis de conflictos y gestión de riesgos. \\
+		\end{xltabular}
+	}
+	
+	\subsection{Registro de riesgos}
+	
+	La Tabla~\ref{tab:riesgos} presenta los riesgos identificados, su probabilidad e impacto, el nivel estimado y las respuestas previstas.
+	
+	{\small
+		\begin{xltabular}{\textwidth}{@{}lYcccYY@{}}
+			\caption{Registro de riesgos del proyecto.}\label{tab:riesgos}\\
+			\toprule
+			ID & Riesgo & Prob. & Impacto & Nivel & Respuesta & Responsable \\
+			\midrule
+			\endfirsthead
+			\toprule
+			ID & Riesgo & Prob. & Impacto & Nivel & Respuesta & Responsable \\
+			\midrule
+			\endhead
+			\bottomrule
+			\endfoot
+			
+			R-01 &
+			Disponibilidad limitada de la propietaria para participar en entrevistas, observaciones o validaciones, especialmente en temporadas de alta demanda (Navidad y Día de la Madre). &
+			Alta &
+			Alto &
+			Alto &
+			Coordinar sesiones breves por WhatsApp con anticipación y concentrar validaciones fuera de picos comerciales. &
+			Equipo \\
+			
+			R-02 &
+			Información de pedidos, pagos y actividades del negocio desorganizada entre WhatsApp y cuaderno, lo que dificulta la consolidación inicial. &
+			Media &
+			Medio &
+			Medio &
+			Utilizar instrumentos estructurados, depurar registros junto con la propietaria y fijar una meta realista del 90\%. &
+			Equipo \\
+			
+			R-03 &
+			Dificultades de la propietaria para familiarizarse con herramientas tecnológicas o revisar prototipos del sistema. &
+			Media &
+			Medio &
+			Medio &
+			Presentar pantallas sencillas de ejemplo antes de la implementación final y recopilar observaciones guiadas. &
+			Equipo \\
+		\end{xltabular}
+	}
+	
+	% 15. Conclusiones
+	\section{Conclusiones}
+	
+	\begin{itemize}
+		\item Se consolidó el análisis del caso \textit{Pauly Creative's Craft} integrando la visión y alcance inicial con los hallazgos reales de la sesión del 20/11/2026, confirmando que la dispersión de pedidos, abonos y entregas entre WhatsApp y cuaderno provoca demoras de 10 a 15 minutos por consulta y olvidos puntuales.
+		\item Se actualizó el análisis de partes interesadas y límites del sistema, ratificando a la propietaria como única usuaria operativa de la aplicación web y delimitando la participación externa de clientes, servicios de entrega, apoyo familiar y proveedores.
+		\item Se definieron 20 requisitos candidatos (10 elaborados por Frixon Moran y 10 por Joseph Saltos) debidamente clasificados y trazados a sus fuentes, acompañados de una priorización MoSCoW justificada y estrategias de resolución para los conflictos detectados.
+		\item Se garantizaron los resguardos éticos y de anonimización exigidos por la LOPDP y su Reglamento, dejando constancia transparente de las evidencias disponibles con huella SHA-256 y del estado pendiente de las técnicas complementarias.
+	\end{itemize}
+	
+	% 16. Declaración de uso de inteligencia artificial
+	\section{Declaración de uso de inteligencia artificial}
+	
+	Para la elaboración y revisión de este documento se emplearon herramientas de inteligencia artificial como apoyo editorial y estructural (corrección ortográfica, gramatical y verificación de formato en LaTeX). Todo el contenido técnico, los hallazgos de elicitación, los requisitos, la priorización y el análisis de conflictos fueron revisados, validados y ajustados por los integrantes del equipo antes de su compilación final.
+	
+	\appendix
+	
+	% Anexo A. Registro de evidencias
+	\section{Registro de evidencias (manifiesto)}
+	\label{anx:manifiesto}
+	
+	La Tabla~\ref{tab:manifiesto} registra las evidencias privadas y anonimizadas respaldadas en el proyecto. Los archivos originales con datos identificables se conservan en un espacio institucional privado de UTEQ, compartido con el docente.
+	
+	{\scriptsize
+		\renewcommand{\arraystretch}{1.6}
+		\setlength{\tabcolsep}{3pt}
+		\begin{xltabular}{\textwidth}{
+				@{}
+				>{\raggedright\arraybackslash}p{3.3cm}
+				>{\raggedright\arraybackslash}X
+				>{\centering\arraybackslash}p{1.8cm}
+				>{\centering\arraybackslash}p{1.4cm}
+				>{\raggedright\arraybackslash}p{4.4cm}
+				@{}
+			}
+			\caption{Manifiesto de evidencias del proyecto.}\label{tab:manifiesto}\\
+			\toprule
+			\textbf{Archivo} &
+			\textbf{Descripción} &
+			\textbf{Fecha} &
+			\textbf{Duración} &
+			\textbf{SHA-256} \\
+			\midrule
+			\endfirsthead
+			\toprule
+			\textbf{Archivo} &
+			\textbf{Descripción} &
+			\textbf{Fecha} &
+			\textbf{Duración} &
+			\textbf{SHA-256} \\
+			\midrule
+			\endhead
+			\bottomrule
+			\endfoot
+			
+			Consentimiento\_\allowbreak Informado\_\allowbreak Anonimizado.pdf
+			&
+			Consentimiento informado anonimizado de la propietaria
+			&
+			17/11/2026
+			&
+			---
+			&
+			\seqsplit{B11B2ECC1DA9AC6B753FA004953D078AC9B30D91AA58C02CB0F7FF8FEC04EB9A}
+			\\
+			
+			Carta\_\allowbreak Aceptación\_\allowbreak Anonimizada.pdf
+			&
+			Carta de aceptación anonimizada de Pauly Creative's Craft
+			&
+			20/11/2026
+			&
+			---
+			&
+			\seqsplit{B12DEEE5267923CB5FFB3FC127497E39AAE63FE68127EA781F7C3C950EC04876}
+			\\
+			
+			Registro\_\allowbreak Primer\_\allowbreak Contacto.pdf
+			&
+			Registro de sesión inicial / entrevista con la propietaria
+			&
+			20/11/2026
+			&
+			12 min
+			&
+			\seqsplit{8A252B0DB16D6BD40695961FC4F1829EC12CD0CE228933A15BE5C1C15519D1D0}
+			\\
+		\end{xltabular}
+	}
+	
+	% Bibliografía
+	\bibliographystyle{IEEEtran}
+	\bibliography{referencias}
+	
+\end{document}
