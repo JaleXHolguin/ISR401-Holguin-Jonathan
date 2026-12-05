@@ -642,7 +642,15 @@
   
 	% 12. Conflictos entre requisitos y estrategias de resolución
 
+\section{Conflictos entre requisitos y estrategias de resolución}
 
+Durante el análisis de los requisitos y del contexto operativo se identifican tensiones reales que deben resolverse antes del diseño detallado~\cite{iso29148,pohl2025}:
+
+\begin{itemize}
+	\item \textbf{Conflicto C-01 — Detalle de registro vs. rapidez de uso (\texttt{REQ-01, REQ-03, REQ-06} frente a \texttt{REQ-08, REQ-14}):} Registrar exhaustivamente especificaciones, abonos, cambios y constancias de entrega puede volver lento el ingreso de datos para una única usuaria, especialmente cuando en temporada alta se alcanzan 20--30 pedidos mensuales y falta tiempo. \textit{Estrategia de resolución:} Diseñar formularios breves con campos obligatorios mínimos al crear el pedido y completar detalles o constancias de forma progresiva, validando pantallas sencillas con la propietaria.
+	\item \textbf{Conflicto C-02 — Control de abonos y pagos vs. exclusión de integración bancaria (\texttt{REQ-03, REQ-11} frente a \texttt{REQ-17}):} La propietaria recibe abonos mediante transferencias bancarias y necesita controlar saldos pendientes, pero la integración bancaria automática está excluida de la primera versión. \textit{Estrategia de resolución:} Registrar los abonos y comprobantes de manera manual y estructurada dentro del módulo de pagos y abonos, sin automatizar consultas ni débitos bancarios.
+	\item \textbf{Conflicto C-03 — Interés en control de materiales vs. exclusión del inventario de insumos (\texttt{REQ-05} y mención de materiales en la entrevista frente a \texttt{REQ-17} y Sección~3.3.2):} Los cambios de pedidos y temporadas altas implican variaciones en materiales y costos, pero el inventario de materiales e insumos está excluido de la primera etapa. \textit{Estrategia de resolución:} Mantener fuera del alcance inicial el control de inventario de insumos y reflejar el impacto de los cambios o recargos directamente en el valor o cotización del pedido, dejando el módulo de materiales para una fase futura.
+\end{itemize}
   
 	
 	% 13. Ética y protección de datos
