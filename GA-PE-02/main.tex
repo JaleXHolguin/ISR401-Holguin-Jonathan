@@ -571,6 +571,32 @@
 	\section{Catálogo de requisitos candidatos (20 requisitos)}
 	
 	A continuación se presentan \textbf{20 requisitos candidatos} (10 elaborados por \textbf{Moran Pilaguano Frixon Fernando} y 10 por \textbf{Saltos Tello Joseph Orlando}) a partir de la información levantada en el caso \textit{Pauly Creative's Craft} y la entrevista del \texttt{20/11/2026}, clasificados en \textbf{FR} (funcional), \textbf{NFR} (no funcional), \textbf{R} (restricción) y \textbf{D} (dependencia/regla del dominio), alineados con ISO/IEC/IEEE 29148:2018~\cite{iso29148} y Pohl~\cite{pohl2025}.
+	\subsection{Requisitos redactados por Moran Pilaguano Frixon Fernando (REQ-01 a REQ-10)}
+	{\footnotesize
+		\begin{xltabular}{\textwidth}{@{}llYY@{}}
+			\caption{Requisitos candidatos — bloque Frixon Moran.}\label{tab:req_frixon}\\
+			\toprule
+			\textbf{ID} & \textbf{Tipo} & \textbf{Descripción del requisito} & \textbf{Fuente} \\
+			\midrule
+			\endfirsthead
+			\toprule
+			\textbf{ID} & \textbf{Tipo} & \textbf{Descripción del requisito} & \textbf{Fuente} \\
+			\midrule
+			\endhead
+			\bottomrule
+			\endfoot
+			REQ-01 & FR & Registrar clientes y asociar sus pedidos personalizados con especificaciones (características, color, material y fecha prevista de entrega). & Entrevista 20/11/2026; Sección~3.3 \\
+			REQ-02 & FR & Consultar y actualizar el estado de avance de cada pedido personalizado desde su registro hasta su entrega. & Entrevista 20/11/2026; Tabla~\ref{tab:objetivos} \\
+			REQ-03 & FR & Registrar abonos y pagos realizados (incluyendo transferencias) y calcular automáticamente el saldo pendiente de cada cliente. & Entrevista 20/11/2026; Sección~3.3 \\
+			REQ-04 & FR & Emitir alertas o avisos cuando se aproxime la fecha prevista de entrega de un pedido. & Entrevista 20/11/2026 \\
+			REQ-05 & FR & Permitir registrar modificaciones en un pedido y actualizar su valor o recargo asociado. & Entrevista 20/11/2026 \\
+			REQ-06 & FR & Registrar la entrega del pedido y asociar la constancia de entrega (por ejemplo, fotografía o confirmación del envío). & Entrevista 20/11/2026; Sección~3.3 \\
+			REQ-07 & FR & Generar reportes de ventas mensuales y de saldos pendientes por cliente. & Entrevista 20/11/2026; Sección~3.3 \\
+			REQ-08 & NFR & Permitir consultar el saldo pendiente de un cliente en menos de 1 minuto (reduciendo los 10--15 minutos actuales). & Entrevista 20/11/2026 \\
+			REQ-09 & NFR & Mantener al menos el 90\% de los pedidos y operaciones comerciales registrados y consultables en el sistema. & Entrevista 20/11/2026; Tabla~\ref{tab:objetivos} \\
+			REQ-10 & R & Restringir el acceso operativo del sistema a la propietaria como única usuaria administradora en la primera versión. & Entrevista 20/11/2026; Sección~3.1 \\
+		\end{xltabular}
+	}
 
 
   
