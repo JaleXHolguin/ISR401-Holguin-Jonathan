@@ -394,3 +394,25 @@ Se documentan cuatro historias de usuario equivalentes a los casos de uso princi
     Error & \textbf{Dado} que no existen registros en el período consultado, \textbf{cuando} se genera el reporte, \textbf{entonces} el sistema informa que no hay movimientos para el rango seleccionado. \\
     \hline
 \end{tabularx}
+
+\subsection*{Fase 6. Trazabilidad y consistencia}
+
+\begin{tabularx}{\textwidth}{|p{0.15\textwidth}|p{0.31\textwidth}|p{0.18\textwidth}|X|}
+    \hline
+    \textbf{Requisito} & \textbf{Caso(s) de uso} & \textbf{Historia(s)} & \textbf{Observación de consistencia} \\
+    \hline
+    REQ-01, REQ-02 & CU-01, CU-03 & HU-01 & Vinculados al registro de clientes, pedidos personalizados y control de estado. \\
+    \hline
+    REQ-03, REQ-11 & CU-03, CU-04 & HU-01, HU-02 & Cubren abono inicial, control de saldos y habilitación de elaboración. \\
+    \hline
+    REQ-04 & CU-07 & HU-03 & Alertas de fechas cercanas de entrega para evitar retrasos. \\
+    \hline
+    REQ-05 & CU-05 & HU-01, HU-02 & Modificación de pedido y recargo por cambios (extiende CU-03). \\
+    \hline
+    REQ-06, REQ-13 & CU-06 & HU-03 & Registro de entrega, modalidad de despacho y constancia digital. \\
+    \hline
+    REQ-07 & CU-08 & HU-04 & Reportes de ventas mensuales y saldos pendientes por cliente. \\
+    \hline
+    REQ-12 & CU-02 & HU-04 & Administración de catálogo de productos terminados y disponibilidad. \\
+    \hline
+\end{tabularx}
