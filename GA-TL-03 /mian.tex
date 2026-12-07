@@ -249,3 +249,42 @@ Se retoman los requisitos funcionales relevantes del catálogo de \texttt{GA-PE-
     \end{itemize}} \\
     \hline
 \end{tabularx}
+
+\subsubsection*{Paso 2. CU-04: Registrar abonos y pagos}
+
+\begin{tabularx}{\textwidth}{|p{0.26\textwidth}|X|}
+    \hline
+    \textbf{Campo} & \textbf{Detalle} \\
+    \hline
+    Identificador y nombre & CU-04 -- Registrar abonos y pagos \\
+    \hline
+    Actor & Propietaria \\
+    \hline
+    Requisitos asociados & REQ-03, REQ-11 \\
+    \hline
+    Precondiciones & La propietaria ha iniciado sesión y existe un pedido con saldo pendiente. \\
+    \hline
+    Postcondiciones & El abono queda registrado, el saldo pendiente se recalcula y el estado del pedido se actualiza si aplica. \\
+    \hline
+    \multicolumn{2}{|c|}{\textbf{Flujo principal}} \\
+    \hline
+    \textbf{Acción del actor} & \textbf{Respuesta del sistema} \\
+    \hline
+    1. La propietaria selecciona el pedido al que desea asociar un abono. & 2. El sistema presenta el valor total del pedido, los abonos previos y el saldo pendiente actual. \\
+    \hline
+    3. La propietaria ingresa el monto del abono, la fecha y el medio de pago (efectivo o transferencia). & 4. El sistema verifica que el monto sea positivo y no supere el saldo pendiente. \\
+    \hline
+    5. La propietaria confirma el registro del abono. & 6. El sistema descuenta el monto del saldo pendiente, actualiza el estado del pedido si cumple el anticipo mínimo y notifica el nuevo saldo. \\
+    \hline
+    \multicolumn{2}{|p{0.96\textwidth}|}{\textbf{Flujos alternativos:}
+    \begin{itemize}[leftmargin=*, nosep]
+        \item \textbf{FA-01 (Paso 6 -- Cancelación completa):} Si el abono cubre el total del saldo pendiente, el sistema fija el saldo en cero y marca el pedido como ``Pagado totalmente''.
+    \end{itemize}} \\
+    \hline
+    \multicolumn{2}{|p{0.96\textwidth}|}{\textbf{Excepciones:}
+    \begin{itemize}[leftmargin=*, nosep]
+        \item \textbf{EX-01 (Paso 4 -- Monto superior al saldo):} El sistema rechaza el abono si excede el saldo pendiente y solicita corregir el valor.
+        \item \textbf{EX-02 (Paso 4 -- Monto cero o negativo):} El sistema impide registrar montos menores o iguales a cero.
+    \end{itemize}} \\
+    \hline
+\end{tabularx}
