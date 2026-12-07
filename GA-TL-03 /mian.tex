@@ -185,3 +185,23 @@ Se retoman los requisitos funcionales relevantes del catálogo de \texttt{GA-PE-
     CU-08 & Generar reportes comerciales & Propietaria & Obtener reportes de ventas mensuales y saldos pendientes por cliente. \\
     \hline
 \end{tabularx}
+
+\subsubsection*{Paso 3. Diagrama en herramienta CASE y relaciones UML}
+
+\begin{center}
+    \framebox{\parbox{0.85\textwidth}{\centering\vspace{2.0cm}[Insertar diagrama exportado en PNG/SVG de alta resolución: Diagrama de Casos de Uso -- Pauly Creative's Craft]\vspace{2.0cm}}}\\[0.2cm]
+    \textbf{Figura 3.} Diagrama general de casos de uso del sistema Pauly Creative's Craft.
+\end{center}
+
+\vspace{0.2cm}
+\begin{tabularx}{\textwidth}{|p{0.16\textwidth}|p{0.23\textwidth}|p{0.23\textwidth}|X|}
+    \hline
+    \textbf{Relación} & \textbf{Origen} & \textbf{Destino} & \textbf{Justificación UML} \\
+    \hline
+    \texttt{\guillemotleft include\guillemotright} & CU-03 Registrar pedido personalizado & CU-04 Registrar abonos y pagos & Todo pedido personalizado requiere registrar el abono inicial (referencia del 50\%) para iniciar su elaboración según la regla del negocio. \\
+    \hline
+    \texttt{\guillemotleft include\guillemotright} & CU-03 Registrar pedido personalizado & CU-01 Gestionar clientes & Un pedido personalizado debe asociarse obligatoriamente a un cliente registrado en el sistema. \\
+    \hline
+    \texttt{\guillemotleft extend\guillemotright} & CU-05 Modificar pedido y aplicar recargo & CU-03 Registrar pedido personalizado & Extiende de forma condicional cuando ocurren cambios posteriores en las especificaciones del pedido que implican recargo. \\
+    \hline
+\end{tabularx}
