@@ -288,3 +288,42 @@ Se retoman los requisitos funcionales relevantes del catálogo de \texttt{GA-PE-
     \end{itemize}} \\
     \hline
 \end{tabularx}
+
+\subsubsection*{Paso 3. CU-06: Registrar entrega de pedido}
+
+\begin{tabularx}{\textwidth}{|p{0.26\textwidth}|X|}
+    \hline
+    \textbf{Campo} & \textbf{Detalle} \\
+    \hline
+    Identificador y nombre & CU-06 -- Registrar entrega de pedido \\
+    \hline
+    Actor & Propietaria \\
+    \hline
+    Requisitos asociados & REQ-06, REQ-13 \\
+    \hline
+    Precondiciones & La propietaria ha iniciado sesión y el pedido está listo para ser entregado. \\
+    \hline
+    Postcondiciones & El pedido figura como ``Entregado'' con su modalidad de despacho y constancia asociada. \\
+    \hline
+    \multicolumn{2}{|c|}{\textbf{Flujo principal}} \\
+    \hline
+    \textbf{Acción del actor} & \textbf{Respuesta del sistema} \\
+    \hline
+    1. La propietaria selecciona el pedido a entregar. & 2. El sistema muestra los datos del pedido, el saldo pendiente y las opciones de entrega. \\
+    \hline
+    3. La propietaria indica la modalidad de entrega (retiro, delivery interno o courier), los datos de despacho y la constancia de entrega. & 4. El sistema valida los datos de despacho y el formato de la constancia adjunta. \\
+    \hline
+    5. La propietaria confirma la entrega. & 6. El sistema registra la fecha de entrega y la constancia, cambia el estado del pedido a ``Entregado'' y confirma la operación. \\
+    \hline
+    \multicolumn{2}{|p{0.96\textwidth}|}{\textbf{Flujos alternativos:}
+    \begin{itemize}[leftmargin=*, nosep]
+        \item \textbf{FA-01 (Paso 2 -- Saldo pendiente al entregar):} El sistema advierte sobre el saldo restante y permite registrar el pago mediante \textbf{CU-04} antes de cerrar la entrega.
+        \item \textbf{FA-02 (Paso 3 -- Retiro en local):} Si la entrega es presencial en el local, el sistema permite omitir la constancia fotográfica.
+    \end{itemize}} \\
+    \hline
+    \multicolumn{2}{|p{0.96\textwidth}|}{\textbf{Excepciones:}
+    \begin{itemize}[leftmargin=*, nosep]
+        \item \textbf{EX-01 (Paso 4 -- Constancia inválida):} El sistema rechaza el archivo si el formato o tamaño no es admitido y solicita cargarlo nuevamente.
+    \end{itemize}} \\
+    \hline
+\end{tabularx}
