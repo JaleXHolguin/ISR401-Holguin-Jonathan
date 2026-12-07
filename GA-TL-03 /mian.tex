@@ -346,3 +346,19 @@ Se documentan cuatro historias de usuario equivalentes a los casos de uso princi
     Error & \textbf{Dado} que falta el monto total o la fecha de entrega es anterior a la actual, \textbf{cuando} intenta guardar el pedido, \textbf{entonces} el sistema rechaza el registro e informa el error. \\
     \hline
 \end{tabularx}
+
+\subsubsection*{HU-02 (Equivalente a CU-04 y CU-05)}
+\textbf{Como} propietaria de Pauly Creative's Craft, \textbf{quiero} registrar abonos, transferencias o recargos por cambios y obtener el saldo pendiente actualizado al instante, \textbf{para} consultar saldos rápidamente y mantener el control financiero de cada pedido.
+
+\vspace{0.15cm}
+\begin{tabularx}{\textwidth}{|p{0.25\textwidth}|X|}
+    \hline
+    \textbf{Escenario} & \textbf{Criterio de aceptación (Gherkin)} \\
+    \hline
+    Exitoso & \textbf{Dado} que un pedido tiene un saldo pendiente de \$20.00, \textbf{cuando} la propietaria registra un abono válido de \$10.00, \textbf{entonces} el sistema actualiza el saldo pendiente a \$10.00 y guarda el movimiento. \\
+    \hline
+    Alternativo & \textbf{Dado} que el abono cubre el saldo pendiente restante, \textbf{cuando} confirma el pago, \textbf{entonces} el sistema deja el saldo en \$0.00 y marca el pedido como ``Pagado totalmente''. \\
+    \hline
+    Error & \textbf{Dado} que el monto del abono supera el saldo pendiente o es menor o igual a cero, \textbf{cuando} intenta registrarlo, \textbf{entonces} el sistema bloquea la operación y solicita un valor válido. \\
+    \hline
+\end{tabularx}
