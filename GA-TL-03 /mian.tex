@@ -205,3 +205,47 @@ Se retoman los requisitos funcionales relevantes del catálogo de \texttt{GA-PE-
     \texttt{\guillemotleft extend\guillemotright} & CU-05 Modificar pedido y aplicar recargo & CU-03 Registrar pedido personalizado & Extiende de forma condicional cuando ocurren cambios posteriores en las especificaciones del pedido que implican recargo. \\
     \hline
 \end{tabularx}
+
+\subsection*{Fase 4. Especificación textual de casos de uso detallados}
+
+\subsubsection*{Paso 1. CU-03: Registrar pedido personalizado}
+
+\begin{tabularx}{\textwidth}{|p{0.26\textwidth}|X|}
+    \hline
+    \textbf{Campo} & \textbf{Detalle} \\
+    \hline
+    Identificador y nombre & CU-03 -- Registrar pedido personalizado \\
+    \hline
+    Actor & Propietaria \\
+    \hline
+    Requisitos asociados & REQ-01, REQ-02, REQ-11 \\
+    \hline
+    Precondiciones & La propietaria ha iniciado sesión en el sistema. \\
+    \hline
+    Postcondiciones & El pedido queda almacenado con identificador único, estado correspondiente y saldo actualizado. \\
+    \hline
+    \multicolumn{2}{|c|}{\textbf{Flujo principal}} \\
+    \hline
+    \textbf{Acción del actor} & \textbf{Respuesta del sistema} \\
+    \hline
+    1. La propietaria solicita registrar un pedido personalizado. & 2. El sistema solicita los datos del cliente y las especificaciones del pedido (descripción, color, material, valor total y fecha prevista de entrega). \\
+    \hline
+    3. La propietaria selecciona el cliente e ingresa las especificaciones y la fecha prevista de entrega. & 4. El sistema valida que los campos obligatorios estén completos, el monto sea positivo y la fecha de entrega sea válida. \\
+    \hline
+    5. La propietaria registra el anticipo inicial. & 6. El sistema ejecuta el caso de uso incluido \textbf{CU-04: Registrar abonos y pagos} y calcula el saldo pendiente. \\
+    \hline
+    7. La propietaria confirma la creación del pedido. & 8. El sistema guarda el pedido, asigna un código único, establece el estado ``En elaboración'' y confirma el registro. \\
+    \hline
+    \multicolumn{2}{|p{0.96\textwidth}|}{\textbf{Flujos alternativos:}
+    \begin{itemize}[leftmargin=*, nosep]
+        \item \textbf{FA-01 (Paso 3 -- Cliente no registrado):} La propietaria ejecuta \textbf{CU-01: Gestionar clientes} para registrar al cliente y continúa con el pedido.
+        \item \textbf{FA-02 (Paso 5 -- Sin anticipo inicial):} La propietaria omite el abono inicial y el sistema guarda el pedido en estado ``Pendiente de abono''.
+    \end{itemize}} \\
+    \hline
+    \multicolumn{2}{|p{0.96\textwidth}|}{\textbf{Excepciones:}
+    \begin{itemize}[leftmargin=*, nosep]
+        \item \textbf{EX-01 (Paso 4 -- Fecha de entrega inválida):} El sistema rechaza una fecha anterior a la actual y solicita ingresar una fecha válida.
+        \item \textbf{EX-02 (Paso 4 -- Datos faltantes o valor inválido):} El sistema impide guardar el pedido si faltan datos obligatorios o el monto es menor o igual a cero.
+    \end{itemize}} \\
+    \hline
+\end{tabularx}
