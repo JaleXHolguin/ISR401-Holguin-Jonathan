@@ -362,3 +362,19 @@ Se documentan cuatro historias de usuario equivalentes a los casos de uso princi
     Error & \textbf{Dado} que el monto del abono supera el saldo pendiente o es menor o igual a cero, \textbf{cuando} intenta registrarlo, \textbf{entonces} el sistema bloquea la operación y solicita un valor válido. \\
     \hline
 \end{tabularx}
+
+\subsubsection*{HU-03 (Equivalente a CU-06 y CU-07)}
+\textbf{Como} propietaria de Pauly Creative's Craft, \textbf{quiero} recibir avisos de fechas cercanas de entrega y registrar la modalidad y constancia al despachar un pedido, \textbf{para} cumplir puntualmente con los clientes y mantener respaldo de cada entrega.
+
+\vspace{0.15cm}
+\begin{tabularx}{\textwidth}{|p{0.25\textwidth}|X|}
+    \hline
+    \textbf{Escenario} & \textbf{Criterio de aceptación (Gherkin)} \\
+    \hline
+    Exitoso & \textbf{Dado} que un pedido está listo para despacho, \textbf{cuando} la propietaria registra la modalidad de entrega y la constancia digital, \textbf{entonces} el sistema cambia el estado a ``Entregado'' y guarda la fecha y respaldo. \\
+    \hline
+    Alternativo & \textbf{Dado} que el cliente retira el producto en el local, \textbf{cuando} la propietaria selecciona retiro presencial, \textbf{entonces} el sistema permite confirmar la entrega sin exigir constancia fotográfica. \\
+    \hline
+    Error & \textbf{Dado} que se intenta adjuntar una constancia con formato no admitido, \textbf{cuando} se carga el archivo, \textbf{entonces} el sistema rechaza la constancia y solicita un archivo válido. \\
+    \hline
+\end{tabularx}
