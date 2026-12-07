@@ -378,3 +378,19 @@ Se documentan cuatro historias de usuario equivalentes a los casos de uso princi
     Error & \textbf{Dado} que se intenta adjuntar una constancia con formato no admitido, \textbf{cuando} se carga el archivo, \textbf{entonces} el sistema rechaza la constancia y solicita un archivo válido. \\
     \hline
 \end{tabularx}
+
+\subsubsection*{HU-04 (Equivalente a CU-02 y CU-08)}
+\textbf{Como} propietaria de Pauly Creative's Craft, \textbf{quiero} administrar el catálogo de productos terminados y generar reportes de ventas mensuales y saldos pendientes, \textbf{para} conocer la disponibilidad inmediata y el estado comercial del negocio.
+
+\vspace{0.15cm}
+\begin{tabularx}{\textwidth}{|p{0.25\textwidth}|X|}
+    \hline
+    \textbf{Escenario} & \textbf{Criterio de aceptación (Gherkin)} \\
+    \hline
+    Exitoso & \textbf{Dado} que existen ventas y abonos registrados en el sistema, \textbf{cuando} la propietaria solicita el reporte mensual o de saldos, \textbf{entonces} el sistema genera el resumen actualizado de ingresos y cuentas por cobrar. \\
+    \hline
+    Alternativo & \textbf{Dado} que se registra un producto terminado en inventario, \textbf{cuando} se consulta el catálogo, \textbf{entonces} el sistema muestra su disponibilidad actualizada para venta directa. \\
+    \hline
+    Error & \textbf{Dado} que no existen registros en el período consultado, \textbf{cuando} se genera el reporte, \textbf{entonces} el sistema informa que no hay movimientos para el rango seleccionado. \\
+    \hline
+\end{tabularx}
