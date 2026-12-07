@@ -327,3 +327,22 @@ Se retoman los requisitos funcionales relevantes del catálogo de \texttt{GA-PE-
     \end{itemize}} \\
     \hline
 \end{tabularx}
+
+\subsection*{Fase 5. Historias de usuario con criterios de aceptación}
+Se documentan cuatro historias de usuario equivalentes a los casos de uso principales del sistema:
+
+\subsubsection*{HU-01 (Equivalente a CU-01 y CU-03)}
+\textbf{Como} propietaria de Pauly Creative's Craft, \textbf{quiero} registrar clientes y pedidos personalizados con sus especificaciones, cambios y anticipo inicial, \textbf{para} controlar su elaboración y evitar pérdidas de información entre cuadernos y mensajes.
+
+\vspace{0.15cm}
+\begin{tabularx}{\textwidth}{|p{0.25\textwidth}|X|}
+    \hline
+    \textbf{Escenario} & \textbf{Criterio de aceptación (Gherkin)} \\
+    \hline
+    Exitoso & \textbf{Dado} que la propietaria ingresa los datos del cliente, especificaciones del pedido y abono inicial, \textbf{cuando} confirma el registro, \textbf{entonces} el sistema guarda el pedido con código único, estado ``En elaboración'' y calcula el saldo pendiente. \\
+    \hline
+    Alternativo & \textbf{Dado} que el cliente aún no entrega el anticipo inicial, \textbf{cuando} la propietaria guarda el pedido sin abono, \textbf{entonces} el sistema registra el pedido en estado ``Pendiente de abono''. \\
+    \hline
+    Error & \textbf{Dado} que falta el monto total o la fecha de entrega es anterior a la actual, \textbf{cuando} intenta guardar el pedido, \textbf{entonces} el sistema rechaza el registro e informa el error. \\
+    \hline
+\end{tabularx}
