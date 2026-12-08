@@ -1,37 +1,80 @@
 # ISR401-Holguin-Jonathan
 
-## Compilar con pdflatex
+# FORM-TL-03 — Taller de casos de uso del PFC en herramienta CASE
 
-Instalar TeX Live, MiKTeX o MacTeX con los paquetes del documento y soporte de español. Comprobar que `pdflatex` esté disponible en la terminal.
+**Proyecto:** Pauly Creative's Craft  
+**Asignatura:** Ingeniería de Requerimientos (ISR-401)  
+**Paralelo:** A  
+**Periodo académico:** 2026–2027
 
-Desde la raíz del repositorio, entrar en la carpeta del documento:
+## PLAZO DE ENTREGA FORM-TL-03
 
-- `FORM-PC-01`
-- `GA/TL-02`
-- `formativas/GA-SIM-01`
+### Cierre ampliado: lunes 7 de diciembre de 2026, 23:59
 
-Ejemplo (cambiar la carpeta para compilar otro documento):
+El cierre original de la actividad estaba previsto para el sábado 5 de diciembre de 2026 a las 23:59. El docente amplió el plazo hasta el lunes 7 de diciembre de 2026 a las 23:59.
 
-```sh
-cd formativas/GA-SIM-01
+## Cómo compilar FORM-TL-03
+
+El documento corresponde al taller de casos de uso del Proyecto Formativo (PFC), desarrollado en la Unidad 2 de Ingeniería de Requerimientos.
+
+- **Carpeta:** `PFC/FORM-TL-03/`
+- **Archivo principal:** `PFC/FORM-TL-03/main.tex`
+- **PDF compilado:** `PFC/FORM-TL-03/main.pdf`
+- **Compilador:** pdfLaTeX.
+- **Modelo editable:** `PFC/FORM-TL-03/Pauly_Creative_Craft.qea`
+- **Herramienta CASE:** Enterprise Architect.
+
+### Compilación local en Windows
+
+Desde la raíz del repositorio, ejecutar:
+
+```powershell
+cd PFC/FORM-TL-03
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-Ejecutar los comandos en ese orden. Las dos pasadas resuelven las referencias y la numeración total de páginas con `lastpage`, y generan `main.pdf` en la carpeta elegida. No se requiere BibTeX ni Biber.
+Las dos pasadas permiten resolver las referencias y la numeración del documento. El resultado es `main.pdf`, generado dentro de la misma carpeta.
 
-## Compilar con Python y Tectonic (Windows x64)
+No se requiere ejecutar BibTeX para esta compilación.
 
-Instalar Python 3 y ejecutar desde la raíz del repositorio:
+### Compilación en Overleaf
 
-```powershell
-py compilar.py
-```
+1. Importar el repositorio o cargar los archivos de `PFC/FORM-TL-03/`.
+2. Seleccionar `main.tex` como documento principal.
+3. Elegir pdfLaTeX como compilador.
+4. Pulsar **Recompile**.
 
-Seleccionar un documento en el menú o escribir `0` para salir. El script detecta los `main.tex`, descarga Tectonic si hace falta y guarda `main.pdf` junto al archivo elegido. Contar con conexión a internet para las descargas iniciales.
+## Contenido de la carpeta `PFC/FORM-TL-03/`
 
-Para guardar el PDF en otra carpeta:
+- `main.tex`: código fuente LaTeX del informe.
+- `main.pdf`: documento final compilado.
+- `Pauly_Creative_Craft.qea`: archivo editable del modelo desarrollado en Enterprise Architect.
+- `figuras/`: imágenes utilizadas en el informe.
 
-```powershell
-py compilar.py --salida revision
-```
+### Figuras
+
+- `figura1.png`: primera imagen del informe.
+- `fig2_proyecto.png`: imagen del proyecto.
+- `fig3_diagrama_cu.png`: diagrama general de casos de uso exportado desde Enterprise Architect.
+
+## Contenido del taller
+
+El trabajo desarrolla el análisis de casos de uso del sistema Pauly Creative's Craft e incluye:
+
+- Identificación de actores y delimitación del sistema.
+- Diagrama general de casos de uso con ocho casos identificados (CU-01 a CU-08).
+- Tres especificaciones detalladas de casos de uso.
+- Cuatro historias de usuario con sus criterios de aceptación.
+- Matriz de trazabilidad.
+- Conclusiones y declaración de uso de inteligencia artificial.
+
+## Modelo editable y evidencias
+
+El archivo `Pauly_Creative_Craft.qea` contiene el modelo editable de Enterprise Architect. La imagen `fig3_diagrama_cu.png` corresponde al diagrama general incorporado en el informe.
+
+El repositorio conserva los archivos fuente, el modelo editable, las figuras y el PDF compilado para facilitar la revisión del trabajo.
+
+## Declaración de uso de IA
+
+El uso de herramientas de inteligencia artificial se declara en la sección correspondiente del informe `main.tex`, indicando las herramientas utilizadas y su propósito.
