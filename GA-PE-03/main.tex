@@ -117,6 +117,7 @@ Cada requisito usa un patrón EARS \cite{mavin2009ears}: ubicuo (\emph{el sistem
 		RF-16 & \textit{Evento.} Cuando la propietaria registre una entrega, el sistema deberá guardar la modalidad (retiro o envío a domicilio), la fecha y la confirmación de recepción. Si existe saldo, deberá advertirlo antes de guardar. & La entrega queda asociada al pedido; con saldo 5 aparece la advertencia. & RPC, PC01, OBS & M \\ \addlinespace
 		RF-17 & \textit{Evento.} Cuando la propietaria guarde un producto terminado, el sistema deberá registrar su nombre, precio, cantidad disponible, fotografía y colores, y permitir actualizarlos. & El producto guardado muestra los cinco datos; no se acepta cantidad negativa. & PC01, OBS; PC02, PC06 & S \\ \addlinespace
 		RF-18 & \textit{Evento.} Cuando la propietaria registre una venta, el sistema deberá guardar los productos, cantidades y precios, y descontar lo vendido de la cantidad disponible. Si la cantidad supera la disponible, deberá rechazar la venta. & Con 3 disponibles, vender 2 deja 1; vender 4 se rechaza. & PC01, OBS & S \\ \addlinespace
+		RF-19 & \textit{Evento.} Cuando la propietaria solicite el catálogo, el sistema deberá generar un archivo PDF con la fotografía, el nombre, el precio referencial y los colores de cada producto registrado. & El PDF de tres productos de prueba contiene los cuatro datos de cada uno. & PC02--PC07, ENC-P10 & S \\ \addlinespace
 	
 \end{xltabular}
 \section{Requisitos no funcionales}
