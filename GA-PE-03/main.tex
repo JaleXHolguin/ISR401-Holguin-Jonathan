@@ -110,6 +110,7 @@ Cada requisito usa un patrón EARS \cite{mavin2009ears}: ubicuo (\emph{el sistem
 		RF-09 & \textit{Evento.} Cuando la propietaria busque por cliente, estado o rango de fechas de entrega, el sistema deberá mostrar solo los pedidos que cumplan los criterios. & Cada criterio devuelve exactamente los pedidos de prueba que lo cumplen. & PC01 & S \\ \addlinespace
 		RF-10 & \textit{Evento.} Cuando la propietaria elija repetir un pedido anterior, el sistema deberá crear un pedido nuevo con las mismas características, sin copiar pagos, estados ni fecha de entrega. & El pedido nuevo conserva descripción, colores, tamaño y texto, y referencia al pedido de origen. & PC02, PC03, PC06 & C \\ \addlinespace
 		RF-11 & \textit{Evento.} Cuando la propietaria registre un pago, el sistema deberá guardar el pedido o la venta asociada, el monto, la fecha y la forma de pago (efectivo o transferencia). Si el monto es menor o igual a cero o mayor que el saldo, deberá rechazarlo. & Con saldo 10, se aceptan 10 y se rechazan 0 y 11. & RPC, PC01, PC02, PC07, ENC-P5 & M \\ \addlinespace
+		RF-12 & \textit{Ubicuo.} El sistema deberá mostrar el valor total, el valor pagado y el saldo de cada pedido, y listar los pedidos con saldo mayor que cero. & Los tres valores cumplen saldo = total $-$ pagado; un pedido pagado no figura en la lista. & RPC, PC01, PC04--PC06 & M \\ \addlinespace
 	
 \end{xltabular}
 \section{Requisitos no funcionales}
