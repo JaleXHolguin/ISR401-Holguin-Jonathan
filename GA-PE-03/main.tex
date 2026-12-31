@@ -106,6 +106,7 @@ Cada requisito usa un patrón EARS \cite{mavin2009ears}: ubicuo (\emph{el sistem
 		RF-05 & \textit{Evento.} Cuando la propietaria modifique un pedido no entregado, el sistema deberá guardar en el historial la fecha, el campo, el valor anterior y el valor nuevo de cada cambio. & Al cambiar el color de un pedido aparece un registro con ambos valores; un pedido entregado no admite cambios. & PC02, PC03, PC06 & M \\ \addlinespace
 		RF-06 & \textit{Evento.} Cuando cambie el precio total de un pedido, el sistema deberá recalcular el saldo como el precio total menos la suma de los pagos. & Precio 20 y pagos 10: saldo 10. Al subir el precio a 25: saldo 15. & PC02, PC03, PC06 & M \\ \addlinespace
 		RF-07 & \textit{Evento.} Cuando la propietaria cambie el estado de un pedido a registrado, aprobado, en elaboración, listo, entregado o cancelado, el sistema deberá guardar el estado y la fecha del cambio. & Cada cambio añade una fila al historial de estados y actualiza el estado actual. & RPC, PC02--PC07, ENC-P4 & M \\ \addlinespace
+		RF-08 & \textit{Evento.} Cuando la propietaria abra la lista de pendientes, el sistema deberá mostrar los pedidos no entregados ni cancelados ordenados por fecha de entrega ascendente. & Con tres pedidos de fechas distintas, el más próximo aparece primero y no figuran entregados ni cancelados. & PC01 & M \\ \addlinespace
 	
 \end{xltabular}
 \section{Requisitos no funcionales}
