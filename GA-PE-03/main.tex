@@ -108,6 +108,7 @@ Cada requisito usa un patrón EARS \cite{mavin2009ears}: ubicuo (\emph{el sistem
 		RF-07 & \textit{Evento.} Cuando la propietaria cambie el estado de un pedido a registrado, aprobado, en elaboración, listo, entregado o cancelado, el sistema deberá guardar el estado y la fecha del cambio. & Cada cambio añade una fila al historial de estados y actualiza el estado actual. & RPC, PC02--PC07, ENC-P4 & M \\ \addlinespace
 		RF-08 & \textit{Evento.} Cuando la propietaria abra la lista de pendientes, el sistema deberá mostrar los pedidos no entregados ni cancelados ordenados por fecha de entrega ascendente. & Con tres pedidos de fechas distintas, el más próximo aparece primero y no figuran entregados ni cancelados. & PC01 & M \\ \addlinespace
 		RF-09 & \textit{Evento.} Cuando la propietaria busque por cliente, estado o rango de fechas de entrega, el sistema deberá mostrar solo los pedidos que cumplan los criterios. & Cada criterio devuelve exactamente los pedidos de prueba que lo cumplen. & PC01 & S \\ \addlinespace
+		RF-10 & \textit{Evento.} Cuando la propietaria elija repetir un pedido anterior, el sistema deberá crear un pedido nuevo con las mismas características, sin copiar pagos, estados ni fecha de entrega. & El pedido nuevo conserva descripción, colores, tamaño y texto, y referencia al pedido de origen. & PC02, PC03, PC06 & C \\ \addlinespace
 	
 \end{xltabular}
 \section{Requisitos no funcionales}
