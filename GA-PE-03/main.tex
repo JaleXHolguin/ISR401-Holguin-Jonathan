@@ -11,6 +11,11 @@
 \usepackage{graphicx}
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{xltabular}
+
 
 \begin{document}
 
@@ -84,6 +89,20 @@ Desarrollo dentro del período académico; requiere conexión a internet; no se 
 La propietaria dispone de celular y computadora (PC01) y registra los pedidos y pagos a medida que ocurren. El contacto con clientes depende de que ella envíe los textos generados.
 \section{Requisitos funcionales}
 Cada requisito usa un patrón EARS \cite{mavin2009ears}: ubicuo (\emph{el sistema deberá}), por evento (\emph{cuando}) o por estado (\emph{mientras}); las respuestas ante errores se indican con \emph{si}. Los criterios de verificación y las reglas de validación que los acompañan amplían los RF de la entrega 2 y deben confirmarse con la propietaria.
+{\footnotesize\renewcommand{\arraystretch}{1.25}
+	\begin{xltabular}{\textwidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.3cm} c@{}}
+		\caption{Requisitos funcionales (P.: M = Must, S = Should, C = Could).}\label{tab:rf}\\
+		\toprule
+		ID & Requisito (EARS) & Criterio de verificación & Fuente & P. \\
+		\midrule\endfirsthead
+		\toprule
+		ID & Requisito (EARS) & Criterio de verificación & Fuente & P. \\
+		\midrule\endhead
+		\bottomrule\endfoot
+		RF-01 & \textit{Evento.} Cuando la propietaria envíe un usuario y una contraseña válidos, el sistema deberá permitirle el acceso a la información; en caso contrario, deberá negarlo. & Con credenciales válidas se muestra la pantalla principal; con una contraseña errónea no se muestra ningún dato. & PC01 & M \\ \addlinespace
+	
+	
+\end{xltabular}
 \section{Requisitos no funcionales}
 
 \section{Atributos de calidad}
