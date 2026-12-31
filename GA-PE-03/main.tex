@@ -116,6 +116,7 @@ Cada requisito usa un patrón EARS \cite{mavin2009ears}: ubicuo (\emph{el sistem
 		RF-15 & \textit{Estado.} Mientras un pedido esté atrasado, o no esté listo y deba entregarse en las próximas 48 horas, el sistema deberá resaltarlo en la lista de pendientes. & Se resaltan un pedido vencido y uno en elaboración que vence en 47 h; no uno que vence en 49 h. & PC02--PC04, PC06 & S \\ \addlinespace
 		RF-16 & \textit{Evento.} Cuando la propietaria registre una entrega, el sistema deberá guardar la modalidad (retiro o envío a domicilio), la fecha y la confirmación de recepción. Si existe saldo, deberá advertirlo antes de guardar. & La entrega queda asociada al pedido; con saldo 5 aparece la advertencia. & RPC, PC01, OBS & M \\ \addlinespace
 		RF-17 & \textit{Evento.} Cuando la propietaria guarde un producto terminado, el sistema deberá registrar su nombre, precio, cantidad disponible, fotografía y colores, y permitir actualizarlos. & El producto guardado muestra los cinco datos; no se acepta cantidad negativa. & PC01, OBS; PC02, PC06 & S \\ \addlinespace
+		RF-18 & \textit{Evento.} Cuando la propietaria registre una venta, el sistema deberá guardar los productos, cantidades y precios, y descontar lo vendido de la cantidad disponible. Si la cantidad supera la disponible, deberá rechazar la venta. & Con 3 disponibles, vender 2 deja 1; vender 4 se rechaza. & PC01, OBS & S \\ \addlinespace
 	
 \end{xltabular}
 \section{Requisitos no funcionales}
