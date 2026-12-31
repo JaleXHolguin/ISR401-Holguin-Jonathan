@@ -113,6 +113,7 @@ Cada requisito usa un patrón EARS \cite{mavin2009ears}: ubicuo (\emph{el sistem
 		RF-12 & \textit{Ubicuo.} El sistema deberá mostrar el valor total, el valor pagado y el saldo de cada pedido, y listar los pedidos con saldo mayor que cero. & Los tres valores cumplen saldo = total $-$ pagado; un pedido pagado no figura en la lista. & RPC, PC01, PC04--PC06 & M \\ \addlinespace
 		RF-13 & \textit{Evento.} Cuando se guarde un pago, el sistema deberá generar una constancia con el monto, la fecha y el saldo resultante. & La constancia de un pago de prueba muestra los tres datos y puede copiarse o descargarse. & PC02, PC03, PC05, PC07, ENC-P10 & S \\ \addlinespace
 		RF-14 & \textit{Evento.} Cuando la propietaria solicite un aviso de confirmación, pedido listo o cambio de fecha, el sistema deberá generar el texto con el pedido, el estado, la fecha de entrega y el saldo. & Los tres tipos de aviso contienen los cuatro datos y se pueden copiar; el sistema no los envía. & PC02--PC07, ENC-P6 & S \\ \addlinespace
+		RF-15 & \textit{Estado.} Mientras un pedido esté atrasado, o no esté listo y deba entregarse en las próximas 48 horas, el sistema deberá resaltarlo en la lista de pendientes. & Se resaltan un pedido vencido y uno en elaboración que vence en 47 h; no uno que vence en 49 h. & PC02--PC04, PC06 & S \\ \addlinespace
 	
 \end{xltabular}
 \section{Requisitos no funcionales}
