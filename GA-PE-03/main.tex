@@ -136,6 +136,7 @@ La entrega 2 dejó pendientes estos requisitos. Las necesidades proceden de las 
 		\bottomrule\endfoot
 		RNF-01 & Si se producen cinco intentos de acceso fallidos consecutivos, entonces el sistema deberá bloquear el acceso durante 15 minutos. & El sexto intento, aun con la clave correcta, se rechaza durante 15 min. & PC01 \\ \addlinespace
 		RNF-02 & El sistema deberá almacenar las contraseñas mediante una función de resumen con sal y transmitir todos los datos mediante HTTPS. & La base de datos no contiene claves en texto claro; las peticiones HTTP se redirigen a HTTPS. & PC01, LOPDP \\ \addlinespace
+		RNF-03 & Mientras no exista una sesión válida, el sistema no deberá entregar datos de clientes ni cifras de dinero. & Toda dirección interna consultada sin sesión responde con rechazo. & PC01 \\ \addlinespace
 
 \end{xltabular}}
 
