@@ -120,9 +120,23 @@ Cada requisito usa un patrón EARS \cite{mavin2009ears}: ubicuo (\emph{el sistem
 		RF-19 & \textit{Evento.} Cuando la propietaria solicite el catálogo, el sistema deberá generar un archivo PDF con la fotografía, el nombre, el precio referencial y los colores de cada producto registrado. & El PDF de tres productos de prueba contiene los cuatro datos de cada uno. & PC02--PC07, ENC-P10 & S \\ \addlinespace
 		RF-20 & \textit{Evento.} Cuando la propietaria indique un rango de fechas, el sistema deberá generar los reportes de ventas, pagos recibidos, saldos por cobrar, pedidos pendientes y productos más vendidos. & Los totales coinciden con la suma manual de un conjunto de datos de prueba. & PC01 & S \\ \addlinespace
 		RF-21 & \textit{Evento.} Cuando la propietaria registre un gasto en materiales, el sistema deberá asociarlo a un pedido y mostrar el total de gastos del rango de fechas que se le indique. & Gastos de 3 y 4 en el rango dan un total de 7. & PC01 & C \\ \addlinespace
-	
 \end{xltabular}
+
 \section{Requisitos no funcionales}
+La entrega 2 dejó pendientes estos requisitos. Las necesidades proceden de las fuentes citadas, pero \textbf{los valores numéricos son metas propuestas que la propietaria aún no ha validado}.
+{\footnotesize\renewcommand{\arraystretch}{1.25}
+	\begin{xltabular}{\textwidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{1.3cm} c@{}}
+		\caption{Requisitos no funcionales propuestos.).}\label{tab:rnf}\\
+		\toprule
+		ID & Requisito (EARS) & Criterio de verificación & Fuente \\
+		\midrule\endfirsthead
+		\toprule
+		ID & Requisito (EARS) & Criterio de verificación & Fuente \\
+		\midrule\endhead
+		\bottomrule\endfoot
+		RNF-01 & Si se producen cinco intentos de acceso fallidos consecutivos, entonces el sistema deberá bloquear el acceso durante 15 minutos. & El sexto intento, aun con la clave correcta, se rechaza durante 15 min. & PC01 \\ \addlinespace
+
+\end{xltabular}}
 
 \section{Atributos de calidad}
 
