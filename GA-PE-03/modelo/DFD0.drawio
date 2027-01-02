@@ -1,0 +1,32 @@
+<mxfile host="Electron">
+  <diagram name="dfd0" id="0">
+    <mxGraphModel dx="1176" dy="492" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f3e9c8;strokeWidth=2;fontStyle=1;" value="Propietaria" vertex="1">
+          <mxGeometry height="73" width="126" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;" value="0&lt;br&gt;Sistema de gestión&lt;br&gt;Pauly Creative&#39;s Craft" vertex="1">
+          <mxGeometry height="197" width="197" x="448" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" edge="1" parent="1" source="c2" style="html=1;curved=1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=none;endArrow=classic;" target="c3" value="credenciales,&lt;br&gt;datos del cliente,&lt;br&gt;datos, cambios y estado del pedido,&lt;br&gt;datos del pago,&lt;br&gt;datos de la entrega,&lt;br&gt;datos de producto y venta,&lt;br&gt;solicitud de aviso,&lt;br&gt;gasto y rango de fechas">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="185" y="109" />
+              <mxPoint x="389" y="109" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c5" edge="1" parent="1" source="c3" style="html=1;curved=1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=none;endArrow=classic;" target="c2" value="resultado de acceso,&lt;br&gt;ficha del cliente,&lt;br&gt;lista, detalle y resumen del pedido,&lt;br&gt;saldo y constancia,&lt;br&gt;confirmación de entrega,&lt;br&gt;disponibilidad y catálogo,&lt;br&gt;texto del aviso,&lt;br&gt;reportes">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="389" y="214" />
+              <mxPoint x="185" y="214" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
