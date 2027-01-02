@@ -15,7 +15,8 @@
 \usepackage{longtable}
 \usepackage{tabularx}
 \usepackage{xltabular}
-
+\usepackage{pdflscape} % Define el entorno landscape
+\usepackage{float}     % Habilita el posicionador [H]
 
 \begin{document}
 
@@ -165,8 +166,17 @@ La Tabla~\ref{tab:cal} prioriza las características del modelo de calidad de pr
 		Mantenibilidad, flexibilidad y protección (\emph{safety}) & Baja & No hay necesidades elicitadas; el sistema no controla procesos físicos. & -- \\ \addlinespace
 		
 \end{xltabular}}
+\newpage
 \section{Información de soporte}
 \subsection{Diagrama entidad-relación}
+La Figura~\ref{fig:er} usa notación de pata de gallo \cite{chen1976er}: la barra indica uno, el círculo opcionalidad y la pata muchos. En PAGO, exactamente una de las dos claves foráneas tiene valor. USUARIO no se relaciona porque existe una sola usuaria.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{figuras/EntidadR.png}
+	\caption{Diagrama entidad-relación.}
+	\label{fig:er}
+\end{figure}
+
 \subsection{Diagrama de flujo de datos de nivel 0}
 \subsection{Diagrama de flujo de datos de nivel 1}
 \subsection{Tabla de coherencia}
