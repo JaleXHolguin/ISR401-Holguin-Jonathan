@@ -266,6 +266,11 @@ Los estados ``Cambio por revalidar'' modifican lo que la propietaria validó el 
 		IN-03 & RF-11 asocia un pago a un pedido \emph{o} a una venta. & PAGO tiene dos claves foráneas opcionales con la regla de que exactamente una tiene valor. & Resuelta \\ \addlinespace
 		IN-04 & RF-07 maneja el estado ``aprobado'' y RF-04 una fecha de aprobación; un cambio posterior (RF-05) invalidaría la aprobación. & Regla: al modificar un pedido aprobado se borra la fecha de aprobación y vuelve a ``registrado''. & Cambio por revalidar \\ \addlinespace
 		IN-05 & RF-05 y RF-07 piden historial, que un atributo en PEDIDO no conserva. & Se crearon CAMBIO\_PEDIDO y ESTADO\_PEDIDO. & Resuelta \\ \addlinespace
+		IN-06 & RF-06 y RF-12 usan el saldo; almacenarlo podría contradecir la suma de pagos. & El saldo es un dato derivado y no se almacena. & Resuelta \\ \addlinespace
+		IN-07 & RF-02 deja la dirección como opcional, pero el envío a domicilio (RF-16) la necesita. & ENTREGA guarda la dirección de envío, obligatoria solo para esa modalidad. & Cambio por revalidar \\ \addlinespace
+		IN-08 & PC01 pide controlar el material disponible, pero el inventario de insumos está excluido. & Se mantiene CF-03: solo GASTO\_MATERIAL. & Resuelta \\ \addlinespace
+		IN-09 & RNF-01 requiere contar intentos fallidos y el bloqueo; USUARIO no tiene esos atributos. & Se manejan en la sesión del servidor; si el diseño exige persistirlos se ampliará USUARIO. & Abierta \\ \addlinespace
+		IN-10 & PC01 también pide conocer lo disponible; RF-20 no incluye un reporte de existencias. & La disponibilidad se consulta en el proceso 6.0 (RF-17). & Resuelta \\ \addlinespace
 \end{xltabular}}
 
 \section{Declaración de uso de inteligencia artificial}
