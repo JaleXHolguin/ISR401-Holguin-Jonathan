@@ -208,6 +208,28 @@ Se usa la notación de Yourdon--DeMarco \cite{demarco1979}: círculos para proce
 \end{figure}
 
 \subsection{Tabla de coherencia}
+{\footnotesize\renewcommand{\arraystretch}{1.25}
+	\begin{xltabular}{\textwidth}{@{}p{1.6cm} X p{2.3cm}@{}}
+		\caption{Coherencia entre requisitos, modelo ER y DFD.}\label{tab:coh}\\
+		\toprule
+		Requisito & Entidades del ER & Proceso DFD \\
+		\midrule\endfirsthead
+		\toprule
+		Requisito & Entidades del ER & Proceso DFD \\
+		\midrule\endhead
+		\bottomrule\endfoot
+		RF-01 & USUARIO & 1.0 \\ \addlinespace
+		RF-02 & CLIENTE & 2.0 \\ \addlinespace
+		RF-03 & PEDIDO, IMAGEN\_REFERENCIA, CLIENTE & 3.0 \\ \addlinespace
+		RF-04 & PEDIDO & 3.0 \\ \addlinespace
+		RF-05 & CAMBIO\_PEDIDO, PEDIDO & 3.0 \\ \addlinespace
+		RF-06 & PEDIDO, PAGO & 3.0, 4.0 \\ \addlinespace
+		RF-07 & ESTADO\_PEDIDO, PEDIDO & 3.0 \\ \addlinespace
+		RF-08 & PEDIDO & 3.0 \\ \addlinespace
+		RF-09 & PEDIDO, CLIENTE & 3.0 \\ \addlinespace
+		RF-10 & PEDIDO & 3.0 \\ \addlinespace
+\end{xltabular}}
+
 \subsection{Inconsistencias encontradas y su resolución}
 
 \section{Declaración de uso de inteligencia artificial}
